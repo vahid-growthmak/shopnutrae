@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Nutrae design system — emerald/cream, seed.com-style tokens
+   ============================================================ */
+@theme {
+  /* Brand palette */
+  --color-forest: #0a3320;        /* dark section background */
+  --color-forest-600: #0f4429;    /* dark surface / cards on dark */
+  --color-forest-500: #155236;
+  --color-emerald: #006341;       /* Nutrae brand primary / buttons */
+  --color-emerald-600: #00794f;
+  --color-lime: #cdf57f;          /* fresh accent chips */
+  --color-cream: #fbfbf4;         /* light surface */
+  --color-cream-200: #efefe9;     /* light card / muted surface */
+  --color-cream-300: #e4e4da;
+  --color-ink: #12331e;           /* deep green text on cream */
+  --color-ink-soft: #4c5b4a;      /* secondary text on cream */
+  --color-amber: #ff8f00;         /* secondary accent */
+  --color-onforest-soft: #b9cdba; /* secondary text on dark */
+
+  /* ---- Wellness D2C theme (ashwagandhi-style: oat / sage / forest) ---- */
+  --color-oat: #efeae5;           /* warm cream page bg */
+  --color-oat-100: #f6f3ef;
+  --color-oat-200: #e7e0d8;       /* muted card surface */
+  --color-oat-300: #d8cec3;
+  --color-sage: #bac8b1;          /* soft sage accent */
+  --color-sage-soft: #d3ddca;
+  --color-forest-deep: #404e3b;   /* dark wellness sections */
+  --color-forest-deep-700: #34402f;
+  --color-taupe: #574f48;         /* primary warm text */
+  --color-taupe-soft: #8a8079;    /* secondary warm text */
+  --color-clay: #c5b3a4;          /* clay accent */
+  --color-onforest-warm: #cdd6c6; /* secondary text on forest-deep */
+
+  --font-lora: var(--font-lora-src), Georgia, "Times New Roman", serif;
+  --font-switzer: "Switzer", var(--font-hanken), system-ui, sans-serif;
+
+  /* Fonts (wired in layout.tsx) */
+  --font-sans: var(--font-hanken), system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-mono-space), ui-monospace, monospace;
+
+  /* Radii */
+  --radius-card: 24px;
+  --radius-pill: 999px;
+
+  /* Container */
+  --spacing-gutter: 24px;
+
+  /* Easing */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --background: var(--color-cream);
+  --foreground: var(--color-ink);
+}
+
+* {
+  border-color: var(--color-cream-300);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-weight: 350;
+  letter-spacing: -0.01em;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Display heading utility — thin grotesque, tight tracking (matches Seed Sans 350) */
+.display {
+  font-weight: 350;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* Container */
+.container-x {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+/* Reveal animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0;
+}
+.reveal.in-view {
+  animation: fadeUp 0.7s var(--ease-out-soft) forwards;
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Hide scrollbars on carousels */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ============================================================
+   Wellness D2C theme base + motion helpers
+   ============================================================ */
+.wellness-theme {
+  background: var(--color-oat);
+  color: var(--color-taupe);
+  font-family: var(--font-switzer);
+  letter-spacing: 0;
+}
+.wellness-theme .font-serif,
+.wellness-theme .serif {
+  font-family: var(--font-lora);
+  letter-spacing: -0.01em;
+}
+/* Elegant serif display for the wellness store */
+.serif-display {
+  font-family: var(--font-lora);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+.eyebrow-warm {
+  font-family: var(--font-switzer);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Blur + rise reveal (Framer "appear" style) */
+@keyframes blurUp {
+  from { opacity: 0; transform: translateY(26px); filter: blur(8px); }
+  to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.reveal-blur { opacity: 0; }
+.reveal-blur.in-view { animation: blurUp 0.9s var(--ease-out-soft) forwards; }
+
+/* Soft scale-in for images */
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(1.06); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.reveal-scale { opacity: 0; }
+.reveal-scale.in-view { animation: scaleIn 1s var(--ease-out-soft) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
