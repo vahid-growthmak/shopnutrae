@@ -62,8 +62,8 @@ export default function PinnedCredibility() {
       <div className="container-x mt-14">
         <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-start">
 
-          {/* ── LEFT: pinned image ── */}
-          <div className="md:sticky md:top-24 h-[60vh] md:h-[72vh]">
+          {/* ── LEFT: pinned image (sticky on mobile + desktop) ── */}
+          <div className="sticky top-20 md:top-24 z-10 h-[34vh] md:h-[72vh]">
             <div
               className={cn(
                 "relative h-full w-full rounded-[24px] overflow-hidden",
@@ -125,9 +125,9 @@ export default function PinnedCredibility() {
                   pointRefs.current[idx] = el;
                 }}
                 className={cn(
-                  "min-h-[58vh] md:min-h-[70vh] flex flex-col justify-center",
+                  "min-h-[46vh] md:min-h-[70vh] flex flex-col justify-center py-6",
                   "transition-opacity duration-500",
-                  idx === activeIndex ? "opacity-100" : "opacity-30"
+                  idx === activeIndex ? "opacity-100" : "opacity-40"
                 )}
               >
                 {/* Tag */}
